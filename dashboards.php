@@ -167,7 +167,7 @@
                                 $ <?php echo number_format($row['price']); ?>
                             </span>
 
-                            <a href="<?php echo htmlspecialchars($row['link']); ?>?id=<?php echo base64_encode($row['id']); ?>"
+                            <a href="system-details?id=<?php echo base64_encode($row['id']); ?>"
                                 class="text-[10px] uppercase font-bold text-gray-400 border border-gray-700 px-3 py-1.5 rounded hover:bg-white hover:text-black hover:border-white transition text-center">
                                 View Product
                             </a>
