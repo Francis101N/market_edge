@@ -149,7 +149,7 @@ $priceNGN = round($system['price'] * $usdToNgn, 2);
 
                     <?php if (!empty($system['img']) && file_exists('./cooladmin/uploads/' . $system['img'])): ?>
                         <img src="./cooladmin/uploads/<?php echo htmlspecialchars($system['img']); ?>"
-                            class="w-full h-full object-cover rounded-2xl shadow-inner"
+                            class="w-full h-full object-contain rounded-2xl shadow-inner"
                             alt="<?php echo htmlspecialchars($system['title']); ?>">
                     <?php else: ?>
                         <div class="text-center py-20">

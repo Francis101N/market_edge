@@ -189,7 +189,7 @@
                 <div class="w-full md:w-auto shrink-0">
                     <a href="dashboards"
                         class="sm:inline-block text-sm text-slate-700 border border-gray-300 px-5 py-2.5 rounded-xl hover:bg-blue-900 hover:text-white transition text-center whitespace-nowrap">
-                        View All Products →
+                        View All Systems →
                     </a>
                 </div>
 
@@ -219,7 +219,7 @@
                                     <?php if (!empty($system['img']) && file_exists('./cooladmin/uploads/' . $system['img'])): ?>
 
                                         <img src="./cooladmin/uploads/<?php echo htmlspecialchars($system['img']); ?>"
-                                            class="w-full h-full object-cover transform group-hover:scale-105 transition duration-300"
+                                            class="w-full h-full object-contain scale-125 group-hover:scale-135 transition duration-300"
                                             alt="<?php echo htmlspecialchars($system['title']); ?>">
 
                                     <?php else: ?>
@@ -339,7 +339,7 @@
                                 <?php if (!empty($book['image']) && file_exists('./cooladmin/uploads/' . $book['image'])): ?>
 
                                     <img src="./cooladmin/uploads/<?php echo htmlspecialchars($book['image']); ?>"
-                                        class="w-full h-full object-cover transform group-hover:scale-[1.03] transition duration-300"
+                                        class="w-full h-full object-contain scale-125 group-hover:scale-135 transition duration-300"
                                         alt="<?php echo htmlspecialchars($book['name']); ?>">
 
                                 <?php else: ?>
