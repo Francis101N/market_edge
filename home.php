@@ -68,40 +68,43 @@
                 </p>
 
                 <div class="mt-10 flex flex-wrap items-center gap-5">
-                    <a href="dashboards" class="group relative px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] flex items-center gap-3 inline-flex">
-                        Explore Products
+                    <a href="books" class="group relative px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] flex items-center gap-3 inline-flex">
+                        Business Blueprints
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
 
-                    <a href="books" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-bold text-sm transition-all backdrop-blur-sm flex items-center gap-3 inline-flex">
-                        Get Premium Bundle
+                    <a href="dashboards" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-bold text-sm transition-all backdrop-blur-sm flex items-center gap-3 inline-flex">
+                        Bundle Packages
                         <span class="text-gray-400 group-hover:translate-x-1 transition-transform">→</span>
                     </a>
                 </div>
 
-                <div class="mt-16 border-t border-white/5 pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">
+                <div class="mt-16 border-t border-white/5 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">
 
-                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors md:shrink-0">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <!-- Digital Download -->
+                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors duration-200 sm:shrink-0">
+                        <svg class="w-4 h-4 shrink-0 text-blue-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Digital Download</span>
+                    </div>
+
+                    <!-- Instant Access -->
+                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors duration-200 sm:shrink-0">
+                        <svg class="w-4 h-4 shrink-0 text-amber-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         <span>Instant Access</span>
                     </div>
 
-                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors md:shrink-0">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Practical & Easy to use -->
+                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors duration-200 sm:shrink-0">
+                        <svg class="w-4 h-4 shrink-0 text-emerald-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                        <span>Practical & Easy To Use</span>
-                    </div>
-
-                    <div class="flex items-center gap-2 hover:text-blue-400 transition-colors md:shrink-0">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <span>Built for Global Professionals</span>
+                        <span>Practical & Easy to Use</span>
                     </div>
 
                 </div>
@@ -198,7 +201,7 @@
             <?php
             include_once('connection/connect.php');
 
-            $systemQuery = "SELECT id, title, description, price, img FROM systems ORDER BY id DESC";
+            $systemQuery = "SELECT id, title, description, price, img FROM systems ORDER BY id DESC LIMIT 5";
             $systemResult = $db->query($systemQuery);
             ?>
 

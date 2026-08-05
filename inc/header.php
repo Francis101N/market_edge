@@ -11,48 +11,54 @@ if (!isset($_SESSION['cart_id'])) {
 
 $session_id = $_SESSION['cart_id'];
 
-$stmt = $db->prepare("
-  SELECT COUNT(*) AS total_items 
-  FROM cart 
-  WHERE session_id = ?
-");
-
+// 1. Fetch Cart Count safely using Prepared Statements
+$stmt = $db->prepare("SELECT COUNT(*) AS total_items FROM cart WHERE session_id = ?");
 $stmt->bind_param("s", $session_id);
 $stmt->execute();
-
 $res = $stmt->get_result();
 $row = $res ? $res->fetch_assoc() : null;
-
 $cart_count = (int) ($row['total_items'] ?? 0);
+$stmt->close();
 
-// IDENTIFY ACTIVE RUNNING PAGE CONTEXT
-// Grabs the clean page name file component path token (e.g., 'index', 'books', 'dashboards')
+// 2. Determine Active Page (Normalizes 'index' or 'home')
 $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
+if ($currentPage === 'index') {
+  $currentPage = 'home'; // Standardize index to home for comparison
+}
 
-// Count how many books are currently available/active in the database
+// 3. Check Active Books Count
+$totalBooks = 0;
 $bookCountQuery = mysqli_query($db, "SELECT COUNT(*) as total FROM books");
-$bookCountRow = mysqli_fetch_assoc($bookCountQuery);
-$totalBooks = intval($bookCountRow['total']);
+if ($bookCountQuery) {
+  $bookCountRow = mysqli_fetch_assoc($bookCountQuery);
+  $totalBooks = (int) ($bookCountRow['total'] ?? 0);
+}
 ?>
 
 <nav class="sticky top-0 z-50 bg-[#020617]/80 backdrop-blur-md border-b border-white/5 px-6 py-4">
   <div class="max-w-7xl mx-auto flex items-center justify-between">
 
-    <a href="index">
+    <!-- Logo -->
+    <a href="home">
       <img src="./images/market-edgeLOGO-removebg-preview.png" alt="MarketEdge Logo" class="object-contain" style="width: 300px;">
     </a>
 
+    <!-- Desktop Navigation -->
     <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-      <a href="home" class="<?= $currentPage == 'index' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Home</a>
+      <a href="home" class="<?= $currentPage == 'home' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Home</a>
       <a href="about" class="<?= $currentPage == 'about' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">About Us</a>
-      <a href="dashboards" class="<?= $currentPage == 'dashboards' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Dashboards</a>
+
       <?php if ($totalBooks > 0): ?>
         <a href="books" class="<?= $currentPage == 'books' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">
-          Books
+          Business Blueprints
         </a>
-      <?php endif; ?> <a href="contact" class="<?= $currentPage == 'contact' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Contact</a>
+      <?php endif; ?>
+
+      <a href="dashboards" class="<?= $currentPage == 'dashboards' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Bundle Packages</a>
+      <a href="contact" class="<?= $currentPage == 'contact' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">Contact</a>
     </div>
 
+    <!-- Actions (Cart & Mobile Menu Toggle) -->
     <div class="flex items-center gap-4">
 
       <a href="cart" class="relative p-2 <?= $currentPage == 'cart' ? 'text-blue-400' : 'text-gray-400 hover:text-white' ?> transition-colors group">
@@ -76,15 +82,18 @@ $totalBooks = intval($bookCountRow['total']);
     </div>
   </div>
 
+  <!-- Mobile Drawer -->
   <div id="mobileDrawer" class="hidden md:hidden absolute top-full left-0 w-full bg-[#020617] border-b border-white/5 px-6 py-6 space-y-4 shadow-2xl transition-all duration-300">
-    <a href="home" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'index' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">Home</a>
+    <a href="home" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'home' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">Home</a>
     <a href="about" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'about' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">About Us</a>
-    <a href="dashboards" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'dashboards' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">Dashboards</a>
+
     <?php if ($totalBooks > 0): ?>
-      <a href="books" class="block <?= $currentPage == 'books' ? 'text-white border-b-2 border-blue-500 pb-1' : 'text-gray-400 hover:text-white transition-colors' ?>">
-        Books
+      <a href="books" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'books' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">
+        Business Blueprints
       </a>
     <?php endif; ?>
+
+    <a href="dashboards" class="block text-sm font-medium py-2 transition-colors border-b border-white/5 <?= $currentPage == 'dashboards' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">Bundle Packages</a>
     <a href="contact" class="block text-sm font-medium py-2 transition-colors <?= $currentPage == 'contact' ? 'text-blue-400 font-bold' : 'text-gray-400 hover:text-white' ?>">Contact</a>
   </div>
 </nav>

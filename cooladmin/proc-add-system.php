@@ -89,14 +89,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    if (!$zipName) {
-        if (file_exists($imgUploadDir . $imageName)) {
-            unlink($imgUploadDir . $imageName);
-        }
-        $msg = urlencode("System deployment archive file is required and must be a valid, uncorrupted .zip package.");
-        header("Location: $formPage?error=$msg");
-        exit;
-    }
+    // if (!$zipName) {
+    //     if (file_exists($imgUploadDir . $imageName)) {
+    //         unlink($imgUploadDir . $imageName);
+    //     }
+    //     $msg = urlencode("System deployment archive file is required and must be a valid, uncorrupted .zip package.");
+    //     header("Location: $formPage?error=$msg");
+    //     exit;
+    // }
 
     $stmt = $db->prepare("
         INSERT INTO systems (title, description, price, img, zip_file)
