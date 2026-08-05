@@ -169,6 +169,109 @@
 
 
     <br>
+
+    <?php
+    // Ensure database link is active before execution
+    include_once('connection/connect.php');
+
+    // Fetch operational systems metadata ordered by identity hierarchy
+    $bookQuery = "SELECT id, name, description, price, image FROM books ORDER BY id DESC LIMIT 5";
+    $bookResult = $db->query($bookQuery);
+    ?>
+
+    <?php if ($bookResult && $bookResult->num_rows > 0): ?>
+
+        <section class="py-20 px-8 bg-white ">
+
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+
+                <div>
+                    <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-2">
+                        Featured Library Books
+                    </p>
+
+                    <h2 class="text-3xl font-bold text-slate-900">
+                        Premium Digital Library
+                    </h2>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        Get instant download access to industry-leading books to sharpen your business mind.
+                    </p>
+                </div>
+
+                <a href="books"
+                    class="text-sm text-slate-700 border border-gray-300 px-5 py-2.5 rounded-xl hover:bg-blue-900 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                    Browse All Books <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
+
+                <?php while ($book = $bookResult->fetch_assoc()): ?>
+
+                    <!-- CARD -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-500 hover:shadow-lg transition cursor-pointer group flex flex-col justify-between">
+
+                        <div>
+
+                            <!-- IMAGE -->
+                            <div class="aspect-video bg-gray-100 rounded-lg mb-4 overflow-hidden relative border border-gray-200">
+
+                                <?php if (!empty($book['image']) && file_exists('./cooladmin/uploads/' . $book['image'])): ?>
+
+                                    <img src="./cooladmin/uploads/<?php echo htmlspecialchars($book['image']); ?>"
+                                        class="w-full h-full object-contain scale-125 group-hover:scale-135 transition duration-300"
+                                        alt="<?php echo htmlspecialchars($book['name']); ?>">
+
+                                <?php else: ?>
+
+                                    <div class="absolute inset-0 flex items-center justify-center bg-gray-50">
+                                        <span class="text-xs text-gray-400 font-medium">
+                                            No Image Available
+                                        </span>
+                                    </div>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                            <!-- TITLE -->
+                            <h3 class="text-sm font-bold leading-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+                                <?php echo htmlspecialchars($book['name']); ?>
+                            </h3>
+
+                            <!-- DESCRIPTION -->
+                            <p class="text-[11px] text-gray-600 mt-2 line-clamp-2">
+                                <?php echo htmlspecialchars($book['description']); ?>
+                            </p>
+
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="mt-6 flex justify-between items-center pt-4 border-t border-gray-100">
+
+                            <span class="font-bold text-slate-900 tracking-tight">
+                                ₦ <?php echo number_format($book['price']); ?>
+                            </span>
+
+                            <a href="book-details?id=<?php echo base64_encode($book['id']); ?>"
+                                class="text-[10px] uppercase font-bold text-gray-600 border border-gray-300 px-3 py-1.5 rounded hover:bg-slate-900 hover:text-white hover:border-slate-900 transition text-center">
+                                View Book
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                <?php endwhile; ?>
+
+            </div>
+
+        </section>
+
+    <?php endif; ?>
+
     <section class="py-20 px-8 bg-white">
 
         <div class="max-w-7xl mx-auto">
@@ -290,108 +393,6 @@
         </div>
 
     </section>
-
-    <?php
-    // Ensure database link is active before execution
-    include_once('connection/connect.php');
-
-    // Fetch operational systems metadata ordered by identity hierarchy
-    $bookQuery = "SELECT id, name, description, price, image FROM books ORDER BY id DESC LIMIT 5";
-    $bookResult = $db->query($bookQuery);
-    ?>
-
-    <?php if ($bookResult && $bookResult->num_rows > 0): ?>
-
-        <section class="py-20 px-8 bg-white ">
-
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
-
-                <div>
-                    <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-2">
-                        Featured Releases
-                    </p>
-
-                    <h2 class="text-3xl font-bold text-slate-900">
-                        Premium Digital Library
-                    </h2>
-
-                    <p class="text-gray-500 text-sm mt-1">
-                        Get instant download access to industry-leading books to sharpen your business mind.
-                    </p>
-                </div>
-
-                <a href="books"
-                    class="text-sm text-slate-700 border border-gray-300 px-5 py-2.5 rounded-xl hover:bg-blue-900 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
-                    Browse All Books <span>→</span>
-                </a>
-
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
-
-                <?php while ($book = $bookResult->fetch_assoc()): ?>
-
-                    <!-- CARD -->
-                    <div class="bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-500 hover:shadow-lg transition cursor-pointer group flex flex-col justify-between">
-
-                        <div>
-
-                            <!-- IMAGE -->
-                            <div class="aspect-video bg-gray-100 rounded-lg mb-4 overflow-hidden relative border border-gray-200">
-
-                                <?php if (!empty($book['image']) && file_exists('./cooladmin/uploads/' . $book['image'])): ?>
-
-                                    <img src="./cooladmin/uploads/<?php echo htmlspecialchars($book['image']); ?>"
-                                        class="w-full h-full object-contain scale-125 group-hover:scale-135 transition duration-300"
-                                        alt="<?php echo htmlspecialchars($book['name']); ?>">
-
-                                <?php else: ?>
-
-                                    <div class="absolute inset-0 flex items-center justify-center bg-gray-50">
-                                        <span class="text-xs text-gray-400 font-medium">
-                                            No Image Available
-                                        </span>
-                                    </div>
-
-                                <?php endif; ?>
-
-                            </div>
-
-                            <!-- TITLE -->
-                            <h3 class="text-sm font-bold leading-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-                                <?php echo htmlspecialchars($book['name']); ?>
-                            </h3>
-
-                            <!-- DESCRIPTION -->
-                            <p class="text-[11px] text-gray-600 mt-2 line-clamp-2">
-                                <?php echo htmlspecialchars($book['description']); ?>
-                            </p>
-
-                        </div>
-
-                        <!-- FOOTER -->
-                        <div class="mt-6 flex justify-between items-center pt-4 border-t border-gray-100">
-
-                            <span class="font-bold text-slate-900 tracking-tight">
-                                ₦ <?php echo number_format($book['price']); ?>
-                            </span>
-
-                            <a href="book-details?id=<?php echo base64_encode($book['id']); ?>"
-                                class="text-[10px] uppercase font-bold text-gray-600 border border-gray-300 px-3 py-1.5 rounded hover:bg-slate-900 hover:text-white hover:border-slate-900 transition text-center">
-                                View Book
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                <?php endwhile; ?>
-
-            </div>
-
-        </section>
-
-    <?php endif; ?>
 
     <section class="relative bg-[#020617] text-white overflow-hidden py-20 px-6 sm:px-12 md:px-16 lg:px-24">
         <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
