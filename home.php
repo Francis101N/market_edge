@@ -39,7 +39,7 @@
 
     <?php include 'inc/header.php'; ?>
 
-    <section class="relative overflow-hidden bg-[#020617] pt-16 pb-24 px-8 lg:px-12">
+       <section class="relative overflow-hidden bg-[#020617] pt-16 pb-24 px-8 lg:px-12">
         <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
         <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px] -z-10"></div>
 
@@ -169,8 +169,8 @@
 
 
     <br>
-
-    <?php
+    
+        <?php
     // Ensure database link is active before execution
     include_once('connection/connect.php');
 
@@ -271,7 +271,7 @@
         </section>
 
     <?php endif; ?>
-
+    
     <section class="py-20 px-8 bg-white">
 
         <div class="max-w-7xl mx-auto">
@@ -374,7 +374,7 @@
 
                     <div class="col-span-1 sm:col-span-2 lg:col-span-5 p-12 text-center bg-white border border-gray-200 rounded-xl">
 
-                        <span class="text-xl block mb-2">📦</span>
+                        <span class="text-xl block mb-2">ðŸ“¦</span>
 
                         <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500">
                             No active system modules found
@@ -616,7 +616,7 @@
             <!-- CARD -->
             <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm hover:shadow-lg transition duration-300 flex flex-col justify-between relative">
 
-                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">“</span>
+                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">â€œ</span>
 
                 <p class="text-sm text-gray-600 leading-relaxed mb-8 italic relative z-10">
                     "MarketEdge gave my business structure and visibility. The financial systems transformed how we monitor expenses and daily operations."
@@ -645,7 +645,7 @@
             <!-- CARD -->
             <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm hover:shadow-lg transition duration-300 flex flex-col justify-between relative">
 
-                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">“</span>
+                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">â€œ</span>
 
                 <p class="text-sm text-gray-600 leading-relaxed mb-8 italic relative z-10">
                     "The business systems simplified our workflow and helped us manage team performance and project execution more efficiently."
@@ -674,7 +674,7 @@
             <!-- CARD -->
             <div class="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm hover:shadow-lg transition duration-300 flex flex-col justify-between relative">
 
-                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">“</span>
+                <span class="text-6xl text-blue-100 font-serif absolute top-2 left-4 select-none">â€œ</span>
 
                 <p class="text-sm text-gray-600 leading-relaxed mb-8 italic relative z-10">
                     "The financial planning tools gave us clarity for forecasting, budgeting, and making smarter long-term business decisions."
